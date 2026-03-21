@@ -8,6 +8,3 @@ Feature: Login
      Given el usuario abre la pantalla de login
      When inicia sesión con credenciales válidas
      Then el acceso se realiza correctamente
-
-
-

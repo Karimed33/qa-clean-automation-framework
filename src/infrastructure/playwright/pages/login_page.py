@@ -23,58 +23,45 @@ class LoginPage(LoginPagePort):
             la pestaña del navegador.
         """
 
-        # guardamos la instancia del navegador
         self.page = page
 
-        # locator del input username
+        # locators login
         self.username_input = page.locator("#username")
-
-        # locator del input password
         self.password_input = page.locator("#password")
-
-        # locator del botón submit
         self.submit_button = page.locator("#submit")
 
-        # locator del mensaje de login exitoso
+        # locators resultado login
         self.success_message = page.locator(".post-title")
-
-        # locator del botón logout
         self.logout_button = page.get_by_role("link", name="Log out")
 
     def open(self) -> None:
         """
         Abre la página de login.
         """
-
-        # navega hacia la URL definida en Settings
         self.page.goto(Settings.BASE_URL)
 
     def login(self, credentials: Credentials) -> None:
         """
         Realiza el login utilizando credenciales.
-
-        Parameters
-        ----------
-        credentials : Credentials
-            Objeto que contiene username y password.
         """
-
-        # escribe el username
         self.username_input.fill(credentials.username)
-
-        # escribe el password
         self.password_input.fill(credentials.password)
-
-        # hace click en el botón login
         self.submit_button.click()
 
     def is_success_message_visible(self) -> bool:
         """
         Verifica si el mensaje de login exitoso es visible.
-
-        Returns
-        -------
-        bool
         """
-
         return self.success_message.is_visible()
+
+    def get_success_message(self) -> str:
+        """
+        Obtiene el texto del mensaje de login exitoso.
+        """
+        return self.success_message.inner_text().strip()
+
+    def is_logout_button_visible(self) -> bool:
+        """
+        Verifica si el botón de logout está visible.
+        """
+        return self.logout_button.is_visible()
