@@ -6,7 +6,7 @@ from src.infrastructure.config.test_data import TestData
 def step_open_login(context):
     context.open_login_page_use_case.execute()
 
-
+@given("inicia sesión con credenciales válidas")
 @when("inicia sesión con credenciales válidas")
 def step_login_with_valid_credentials(context):
     context.login_with_credentials_use_case.execute(TestData.VALID_CREDENTIALS)

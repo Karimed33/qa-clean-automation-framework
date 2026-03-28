@@ -52,7 +52,11 @@ class LoginPage(LoginPagePort):
         """
         Verifica si el mensaje de login exitoso es visible.
         """
-        return self.success_message.is_visible()
+        try:
+            self.success_message.wait_for(state="visible", timeout=5000)
+            return True
+        except:
+            return False
 
     def get_success_message(self) -> str:
         """
